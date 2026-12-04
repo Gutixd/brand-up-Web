@@ -3,7 +3,15 @@
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initWorks3D, destroyWorks3D } from './works3d';
+// three.js (~480 KB) solo se descarga donde existe la galería 3D (/trabajos)
+// y con mouse: antes viajaba en el JS de TODAS las páginas.
+let works3dMod: typeof import('./works3d') | null = null;
+function initWorks3D() {
+  if (!document.getElementById('works3d')) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  import('./works3d').then((m) => { works3dMod = m; m.initWorks3D(); }).catch(() => {});
+}
+function destroyWorks3D() { works3dMod?.destroyWorks3D(); }
 import { audio } from './audio';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -690,31 +698,41 @@ function initHeroCursor() {
     cursor.style.transform =
       `translate(${x}px, ${y}px) rotate(${angle}deg) scale(${stretch}, ${squash})`;
 
-    raf = requestAnimationFrame(tick);
+    if (running) raf = requestAnimationFrame(tick);
   };
 
   const prime = (e: MouseEvent) => {
     mx = e.clientX; my = e.clientY;
     if (!primed) { x = px = mx; y = py = my; primed = true; }
   };
-  const onMove = (e: MouseEvent) => { mx = e.clientX; my = e.clientY; };
+  let running = false;
+  const run = () => { if (!running) { running = true; raf = requestAnimationFrame(tick); } };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  const onMove = (e: MouseEvent) => {
+    mx = e.clientX; my = e.clientY;
+    // Sobre los botones del hero vuelve el cursor normal (se ve dónde se hace clic)
+    const overCta = !!(e.target as HTMLElement | null)?.closest?.('.hero-cta');
+    cursor.classList.toggle('is-on', !overCta);
+    section.classList.toggle('hide-native', !overCta);
+  };
   const onEnter = (e: MouseEvent) => {
     prime(e);
     cursor.classList.add('is-on');
     section.classList.add('hide-native');
+    run();
   };
   const onLeave = () => {
     cursor.classList.remove('is-on');
     section.classList.remove('hide-native');
+    stop();
   };
 
   section.addEventListener('mouseenter', onEnter);
   section.addEventListener('mousemove', onMove);
   section.addEventListener('mouseleave', onLeave);
-  raf = requestAnimationFrame(tick);
 
   heroCursorCleanup = () => {
-    cancelAnimationFrame(raf);
+    stop();
     section.removeEventListener('mouseenter', onEnter);
     section.removeEventListener('mousemove', onMove);
     section.removeEventListener('mouseleave', onLeave);
@@ -882,27 +900,33 @@ function initIntro() {
     });
 
     // Marca B↑ — rebote elástico
-    if (mark) tl.to(mark, { scale: 1, opacity: 1, rotate: 0, duration: 1.0, ease: 'elastic.out(1, 0.5)' }, 0.15);
+    // Intro corta (~2 s): mucha gente se iba antes de ver el sitio.
+    if (mark) tl.to(mark, { scale: 1, opacity: 1, rotate: 0, duration: 0.7, ease: 'elastic.out(1, 0.55)' }, 0.05);
 
     // Letras — spring escalonado (RevealText: scale 0 → 1 con rebote)
-    tl.to(letters, { scale: 1, opacity: 1, duration: 0.85, stagger: 0.085, ease: 'elastic.out(1.1, 0.55)' }, 0.3);
+    tl.to(letters, { scale: 1, opacity: 1, duration: 0.6, stagger: 0.05, ease: 'elastic.out(1.1, 0.6)' }, 0.15);
 
     // Barrido naranja letra por letra (overlay sweep)
-    tl.to(sweeps, { keyframes: { opacity: [0, 1, 1, 0] }, duration: 0.45, stagger: 0.055, ease: 'power1.inOut' }, 1.45);
+    tl.to(sweeps, { keyframes: { opacity: [0, 1, 1, 0] }, duration: 0.35, stagger: 0.035, ease: 'power1.inOut' }, 0.8);
 
     // Subtítulo + UI
-    tl.to(subtitle, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, 1.75);
-    tl.to(ui, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: 'power2.out' }, 1.9);
+    tl.to(subtitle, { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.85);
+    tl.to(ui, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out' }, 0.95);
 
     // Salida — cortina hacia arriba que revela el hero de video
-    tl.to(intro, { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, 3.0);
+    tl.to(intro, { yPercent: -100, duration: 0.6, ease: 'power4.inOut' }, 1.45);
+
+    // Quien no quiere esperar, la salta: clic, toque, tecla o rueda.
+    const hurry = () => { if (tl.progress() < 0.72) tl.tweenTo(tl.duration(), { duration: 0.35, ease: 'power2.in' }); };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => intro.addEventListener(ev, hurry, { once: true, passive: true }));
+    window.addEventListener('keydown', hurry, { once: true });
   };
 
   // Espera la fuente display (máx 700ms) para que las letras no cambien
   // de tipografía a mitad de animación en la primera visita.
   const start = () => {
     const fontsReady = 'fonts' in document
-      ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))])
+      ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))])
       : Promise.resolve();
     fontsReady.then(play);
   };
@@ -921,6 +945,58 @@ function initIntro() {
   }
 }
 
+
+// ── Nieve navideña en el hero (solo con html.xmas) ─────────────────
+// Canvas liviano: pocos copos, se detiene cuando el hero sale de pantalla
+// o la pestaña se oculta, y no corre con movimiento reducido.
+let snowCleanup: (() => void) | null = null;
+function initSnow() {
+  snowCleanup?.();
+  snowCleanup = null;
+  if (!document.documentElement.classList.contains('xmas') || reducedMotion()) return;
+  const canvas = document.querySelector<HTMLCanvasElement>('.xmas-snow');
+  const host = canvas?.parentElement;
+  const ctx = canvas?.getContext('2d');
+  if (!canvas || !host || !ctx) return;
+
+  const mobile = window.innerWidth < 768;
+  const N = mobile ? 34 : 70;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  let w = 0, h = 0;
+  const resize = () => {
+    w = host.clientWidth; h = host.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  const flakes = Array.from({ length: N }, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    r: 1 + Math.random() * 2.6, v: 0.35 + Math.random() * 0.9,
+    drift: Math.random() * Math.PI * 2, o: 0.45 + Math.random() * 0.5,
+  }));
+
+  let raf = 0, running = false, visible = true;
+  const tick = () => {
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      f.y += f.v; f.drift += 0.012; f.x += Math.sin(f.drift) * 0.4;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      ctx.globalAlpha = f.o;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+    }
+    if (running) raf = requestAnimationFrame(tick);
+  };
+  const start = () => { if (!running && visible && document.visibilityState === 'visible') { running = true; raf = requestAnimationFrame(tick); } };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); });
+  io.observe(host);
+  const onVis = () => (document.visibilityState === 'visible' ? start() : stop());
+  document.addEventListener('visibilitychange', onVis);
+  window.addEventListener('resize', resize);
+  start();
+  snowCleanup = () => { stop(); io.disconnect(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('resize', resize); };
+}
+
 // ── Master setup ───────────────────────────────────────────────────
 function setup() {
   if (reducedMotion()) {
@@ -933,6 +1009,7 @@ function setup() {
 
   initLenis();
   initIntro();
+  initSnow();
   initWordReveals();
   initFadeReveals();
   initParallax();
@@ -1163,4 +1240,5 @@ document.addEventListener('astro:page-load', () => {
 // Libera la escena WebGL antes de navegar a otra página (view transitions).
 document.addEventListener('astro:before-swap', () => {
   destroyWorks3D();
+  snowCleanup?.();
 });

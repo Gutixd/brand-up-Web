@@ -28,7 +28,17 @@ const trustLogos = isQuote ? PROJECTS.filter((p) => p.logo) : [];
 
 <Base locale={locale} title={meta.title} description={meta.desc}>
 
-  <PageHero kicker={page.kicker} title={page.title} intro={page.intro} />
+  <PageHero kicker={page.kicker} title={page.title} intro={page.intro}>
+    <!-- En celular el formulario quedaba a 2 pantallas de distancia y la
+         gente se iba a los 5 s: el WhatsApp va arriba, a un toque. -->
+    <div class="page-hero__actions" data-reveal data-delay="0.22">
+      <a href={wa(waMsg)} target="_blank" rel="noopener" class="cta-pill cta-pill--primary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.43-9.88 9.9-9.88a9.82 9.82 0 0 1 6.98 2.9 9.82 9.82 0 0 1 2.9 7 9.9 9.9 0 0 1-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.4"/></svg>
+        {locale === 'es' ? 'Cotizar por WhatsApp' : 'Get a quote on WhatsApp'}
+      </a>
+      <a href="#formulario" class="cta-pill cta-pill--ghost">{locale === 'es' ? 'Prefiero el formulario ↓' : 'I prefer the form ↓'}</a>
+    </div>
+  </PageHero>
 
   {isQuote && trustLogos.length > 0 && (
     <section class="quote-trust" aria-label={(page as typeof t.quote).trustLabel}>
@@ -73,7 +83,7 @@ const trustLogos = isQuote ? PROJECTS.filter((p) => p.logo) : [];
     </div>
 
     <!-- Columna derecha: formulario -->
-    <div class="contact-form-card" data-reveal data-delay="0.15">
+    <div class="contact-form-card" id="formulario" data-reveal data-delay="0.15">
       <!-- Flecha del logo (B↑) flotando en la esquina -->
       <svg class="contact-form-card__arrow" viewBox="0 0 32 46" fill="none" aria-hidden="true">
         <path class="cfa-stem" d="M16 42 V10" stroke="#f05e23" stroke-width="6" stroke-linecap="round" />
@@ -86,6 +96,13 @@ const trustLogos = isQuote ? PROJECTS.filter((p) => p.logo) : [];
         {locale === 'es'
           ? 'Completa el mini formulario y te respondemos dentro de 1 día hábil.'
           : 'Fill in the mini form and we will get back to you within one business day.'}
+      </p>
+      <!-- Llegaban muchos mensajes de proveedores ofreciendo servicios: se
+           los deriva al correo para que el formulario quede para clientes. -->
+      <p class="contact-form-card__vendors">
+        {locale === 'es'
+          ? <>¿Quieres ofrecernos un servicio? Escríbenos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Este formulario es solo para cotizaciones.</>
+          : <>Want to offer us a service? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. This form is for quotes only.</>}
       </p>
       <ContactForm client:load labels={t.form} variant={isQuote ? 'quote' : 'contact'} locale={locale} />
     </div>

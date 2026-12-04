@@ -94,6 +94,9 @@ export default function ContactForm({ labels, variant = 'contact', locale = 'es'
       // Conversión para Meta Ads (si el píxel está activo — ver Base.astro).
       const fbq = (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq;
       fbq?.('track', 'Lead');
+      // Y en Google Analytics (evento recomendado: marcarlo como "evento clave").
+      const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+      gtag?.('event', 'generate_lead', { form_variant: variant, service, budget });
 
       setStatus('ok');
       form.reset();

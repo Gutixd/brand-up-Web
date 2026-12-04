@@ -5,6 +5,7 @@ import IntroOverlay from '../IntroOverlay.astro';
 import { SERVICES } from '../../data/services';
 import { siteStats } from '../../data/stats';
 import { useT, pick, localePath, type Locale } from '../../i18n';
+import { wa, WA_MSG } from '../../data/site';
 
 // Collage y strip: piezas de TRABAJO real (sitios, gráficas, packaging).
 // Nada de logos sueltos ni capturas de perfil de Instagram.
@@ -149,10 +150,31 @@ const stats = siteStats(locale);
     </script>
     <div class="hero-video__scrim" aria-hidden="true"></div>
 
-    <!-- Créditos estilo film, discretos sobre el video -->
-    <div class="hero-credits" aria-hidden="true">
-      <span>Brand Up® — {es ? 'Agencia creativa digital' : 'Digital creative agency'}</span>
-      <span class="hero-credits__right">Stgo, Chile — © 2026</span>
+    <!-- Nieve navideña (solo del 1 al 26 de diciembre: ver Base.astro) -->
+    <canvas class="xmas-only xmas-snow" aria-hidden="true"></canvas>
+
+    <!-- Propuesta + botones. Antes el hero era solo video: quien llegaba no
+         sabía qué hacíamos ni dónde pedir una cotización, y se iba. -->
+    <div class="hero-cta">
+      <p class="xmas-only hero-cta__xmas">🎄 {es ? 'Felices fiestas · Parte el 2027 con tu marca lista' : 'Happy holidays · Start 2027 with your brand ready'}</p>
+      <p class="hero-cta__kicker">{es ? 'Agencia de marketing digital · Santiago de Chile' : 'Digital marketing agency · Santiago, Chile'}</p>
+      <p class="hero-cta__title">
+        {es
+          ? <>Páginas web, contenido y anuncios que <span>traen clientes</span>.</>
+          : <>Websites, content and ads that <span>bring you clients</span>.</>}
+      </p>
+      <p class="hero-cta__sub">
+        {es
+          ? 'Diseño web, tiendas online, redes sociales y publicidad para pymes y emprendedores.'
+          : 'Web design, online stores, social media and ads for small businesses.'}
+      </p>
+      <div class="hero-cta__actions">
+        <a href={wa(WA_MSG[locale].quote)} target="_blank" rel="noopener" class="cta-pill cta-pill--primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.43-9.88 9.9-9.88a9.82 9.82 0 0 1 6.98 2.9 9.82 9.82 0 0 1 2.9 7 9.9 9.9 0 0 1-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.4"/></svg>
+          {es ? 'Cotizar por WhatsApp' : 'Get a quote on WhatsApp'}
+        </a>
+        <a href={lp('/trabajos')} class="cta-pill cta-pill--ghost">{es ? 'Ver trabajos' : 'See our work'} →</a>
+      </div>
     </div>
 
     <div class="hero-video__scroll" aria-hidden="true">
@@ -351,6 +373,7 @@ const stats = siteStats(locale);
 
   <!-- ════ CTA FINAL ════════════════════════════════════════════════ -->
   <section class="cta-final">
+    <div class="xmas-only xmas-lights" aria-hidden="true">{Array.from({ length: 22 }).map((_, i) => <span style={`--i:${i}`} />)}</div>
     <!-- Marquee gigante de fondo -->
     <div class="cta-final__marquee" aria-hidden="true">
       <div class="marquee-track marquee-track--slow">
@@ -372,8 +395,8 @@ const stats = siteStats(locale);
         <a href={lp('/cotizar')} data-magnetic="0.35" class="cta-final__btn">
           {es ? 'Empezar ahora' : 'Start now'} →
         </a>
-        <a href={lp('/trabajos')} class="cta-final__link">
-          {es ? 'Ver nuestros trabajos' : 'See our work'}
+        <a href={wa(WA_MSG[locale].quote)} target="_blank" rel="noopener" class="cta-final__link">
+          {es ? 'o escríbenos por WhatsApp' : 'or message us on WhatsApp'}
         </a>
       </div>
     </div>

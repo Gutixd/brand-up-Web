@@ -952,12 +952,13 @@ html.js [data-split-chars]:not([data-char-done]) {
   left: -60%;
   width: 220%;
   height: 220%;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+  /* Sin mix-blend-mode ni animación: una capa fija a pantalla completa que
+     se mezclaba y movía en cada cuadro obligaba a recomponer TODO el
+     viewport al hacer scroll (la causa principal de los tirones). */
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grainShift 0.55s steps(5) infinite;
-  will-change: transform;
 }
+@media (hover: none), (pointer: coarse) { .grain { display: none; } }
 @keyframes grainShift {
   0%   { transform: translate(0, 0); }
   20%  { transform: translate(-3%, 2%); }
@@ -2102,3 +2103,118 @@ html.intro-lock body { overflow: hidden; }
     min-height: 44px;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   CONVERSIÓN — botones, hero con propuesta y WhatsApp flotante (dic 2026)
+   ═══════════════════════════════════════════════════════════════════ */
+.cta-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 14px 26px; border-radius: 999px;
+  font-weight: 700; font-size: 1rem; line-height: 1.1; text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.cta-pill svg { width: 20px; height: 20px; flex-shrink: 0; }
+.cta-pill--primary { background: var(--color-accent); color: #fff; box-shadow: 0 12px 30px rgba(240, 94, 35, 0.35); }
+.cta-pill--primary:hover { background: #d94e16; transform: translateY(-2px); }
+.cta-pill--ghost { border: 1.5px solid rgba(255, 255, 255, 0.55); color: #fff; background: rgba(0, 0, 0, 0.25); }
+.cta-pill--ghost:hover { border-color: #fff; background: rgba(0, 0, 0, 0.45); transform: translateY(-2px); }
+.cta-pill:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* El video lleva su propio texto arriba: la propuesta va abajo a la
+   izquierda, sobre un degradado que la hace legible. */
+.hero-video__scrim {
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.78) 100%),
+    linear-gradient(to right, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 60%);
+}
+.hero-cta {
+  position: absolute; z-index: 3; left: 40px; bottom: 40px; right: 40px;
+  max-width: 780px; color: #fff;
+}
+.hero-cta__kicker {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8); margin-bottom: 12px;
+}
+.hero-cta__title {
+  font-family: var(--font-poster, 'Anton', sans-serif); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(2rem, 3.5vw, 3.3rem); line-height: 1.04; letter-spacing: 0.01em;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+}
+.hero-cta__title span { color: var(--color-accent); }
+.hero-cta__sub { margin-top: 12px; font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.5; color: rgba(255, 255, 255, 0.85); max-width: 62ch; }
+.hero-cta__actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-video__scroll { left: auto; right: 32px; transform: none; }
+/* En celular el video vertical trae su propio texto al centro: la propuesta
+   va DEBAJO del video, sobre fondo oscuro, para que nada se encime. */
+@media (max-width: 767px) {
+  .hero-video-section { height: auto; display: flex; flex-direction: column; }
+  .hero-video__bg { position: relative; inset: auto; height: 46svh; flex-shrink: 0; }
+  .hero-video__scrim { bottom: auto; height: 46svh; }
+  .hero-cta { position: relative; left: auto; right: auto; bottom: auto; padding: 22px 20px 92px; max-width: none; }
+  .hero-cta__title { font-size: clamp(1.9rem, 9vw, 2.5rem); }
+  .hero-cta__actions .cta-pill--primary { flex: 1 1 100%; }
+  .hero-cta__actions .cta-pill--ghost { flex: 1 1 100%; min-height: 46px; }
+  .hero-video__scroll { display: none; }
+}
+
+.page-hero__actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 767px) { .page-hero__actions .cta-pill { flex: 1 1 100%; } }
+#formulario { scroll-margin-top: 96px; }
+.contact-form-card__vendors {
+  margin: -6px 0 18px; font-size: 0.82rem; line-height: 1.5; color: var(--color-gray);
+}
+.contact-form-card__vendors a { color: var(--color-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* WhatsApp flotante */
+.wa-float {
+  position: fixed; right: 20px; bottom: 20px; z-index: 70;
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 58px; padding: 0 18px 0 16px; border-radius: 999px;
+  background: #25D366; color: #0b2e17; font-weight: 800; font-size: 0.95rem; text-decoration: none;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+}
+.wa-float svg { width: 28px; height: 28px; color: #fff; }
+.wa-float:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32); }
+.wa-float:focus-visible { outline: 3px solid #0d0d0d; outline-offset: 3px; }
+html.intro-lock .wa-float { opacity: 0; pointer-events: none; }
+@media (max-width: 767px) {
+  .wa-float { right: 16px; bottom: 16px; width: 58px; padding: 0; justify-content: center; }
+  .wa-float__label { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   NAVIDAD — solo con html.xmas (1 al 26 de diciembre, ver Base.astro)
+   ═══════════════════════════════════════════════════════════════════ */
+.xmas-only { display: none !important; }
+html.xmas .xmas-only { display: revert !important; }
+html.xmas .xmas-snow { display: block !important; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+html.xmas .hero-cta__xmas {
+  display: inline-flex !important; align-items: center; gap: 8px; margin-bottom: 14px;
+  background: #b3121f; color: #fff; font-weight: 700; font-size: 0.9rem;
+  padding: 8px 16px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.logo-mark { position: relative; display: block; }
+html.xmas .logo-mark::after {
+  content: ''; position: absolute; left: -10px; top: -14px; width: 30px; height: 25px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M8 40 C14 14 34 2 52 10 C58 13 60 22 56 30 C50 22 44 22 40 28 L32 40 Z' fill='%23D62828'/%3E%3Crect x='4' y='36' width='38' height='12' rx='6' fill='%23fff'/%3E%3Ccircle cx='56' cy='32' r='7' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / contain;
+  transform: rotate(-16deg); pointer-events: none;
+}
+html.xmas .xmas-lights {
+  display: flex !important; position: absolute; z-index: 3; top: -2px; left: 0; right: 0;
+  justify-content: space-around; padding: 0 2%; pointer-events: none;
+  border-top: 2px solid rgba(255, 255, 255, 0.18);
+}
+.xmas-lights span {
+  width: 11px; height: 16px; margin-top: 4px; border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 0 12px currentColor;
+  animation: xmasTwinkle 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.27s);
+}
+.xmas-lights span:nth-child(4n+1) { background: #e63946; color: #e63946; }
+.xmas-lights span:nth-child(4n+2) { background: #2bb673; color: #2bb673; }
+.xmas-lights span:nth-child(4n+3) { background: #ffc93c; color: #ffc93c; }
+.xmas-lights span:nth-child(4n)   { background: #4cc9f0; color: #4cc9f0; }
+@keyframes xmasTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .xmas-lights span { animation: none; } }

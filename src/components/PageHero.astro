@@ -17,5 +17,6 @@ const { kicker, title, intro, backHref, backLabel } = Astro.props;
     <p class="page-hero__kicker" data-reveal>{kicker}</p>
     <h1 class="page-hero__title" data-reveal data-delay="0.08">{title}</h1>
     {intro && <p class="page-hero__intro" data-reveal data-delay="0.16">{intro}</p>}
+    <slot />
   </div>
 </section>

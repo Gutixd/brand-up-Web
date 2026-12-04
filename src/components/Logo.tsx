@@ -9,7 +9,9 @@ export default function Logo({ className = '' }: { className?: string }) {
       className={`inline-flex items-center gap-2.5 ${className}`}
       aria-label="BrandUp"
     >
-      {/* Marca B↑ — logo original (assets/brand/logo-icon.webp) */}
+      {/* Marca B↑ — logo original (assets/brand/logo-icon.webp).
+          El span sostiene el gorro navideño (CSS, solo en diciembre). */}
+      <span className="logo-mark">
       <img
         src={iconSrc}
         alt=""
@@ -18,6 +20,7 @@ export default function Logo({ className = '' }: { className?: string }) {
         decoding="async"
         style={{ display: 'block', width: '34px', height: 'auto' }}
       />
+      </span>
 
       {/* Wordmark */}
       <span
