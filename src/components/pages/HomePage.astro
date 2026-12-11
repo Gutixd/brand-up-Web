@@ -153,9 +153,31 @@ const stats = siteStats(locale);
     <!-- Nieve navideña (solo del 1 al 26 de diciembre: ver Base.astro) -->
     <canvas class="xmas-only xmas-snow" aria-hidden="true"></canvas>
 
-    <!-- Propuesta + botones. Antes el hero era solo video: quien llegaba no
-         sabía qué hacíamos ni dónde pedir una cotización, y se iba. -->
-    <div class="hero-cta">
+    <!-- Créditos estilo film, discretos sobre el video -->
+    <div class="hero-credits" aria-hidden="true">
+      <span>Brand Up® — {es ? 'Agencia creativa digital' : 'Digital creative agency'}</span>
+      <span class="hero-credits__right">Stgo, Chile — © 2026</span>
+    </div>
+
+    <div class="hero-video__scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <span class="hero-video__scroll-line"></span>
+    </div>
+
+    <!-- Cursor de flecha con física (solo sobre el video, puntero fino) -->
+    <div class="hero-cursor" id="hero-cursor" aria-hidden="true">
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 24 L14 11 L22 24 L14 37 Z" fill="var(--color-accent)"
+              stroke="var(--color-accent)" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ════ PROPUESTA + BOTONES — justo debajo del video ═══════════ -->
+  <!-- El video queda limpio (como siempre) y apenas se baja aparece qué
+       hacemos y cómo cotizar. -->
+  <section class="hero-cta">
+    <div class="hero-cta__inner">
       <p class="xmas-only hero-cta__xmas">🎄 {es ? 'Felices fiestas · Parte el 2027 con tu marca lista' : 'Happy holidays · Start 2027 with your brand ready'}</p>
       <p class="hero-cta__kicker">{es ? 'Agencia de marketing digital · Santiago de Chile' : 'Digital marketing agency · Santiago, Chile'}</p>
       <p class="hero-cta__title">
@@ -175,19 +197,6 @@ const stats = siteStats(locale);
         </a>
         <a href={lp('/trabajos')} class="cta-pill cta-pill--ghost">{es ? 'Ver trabajos' : 'See our work'} →</a>
       </div>
-    </div>
-
-    <div class="hero-video__scroll" aria-hidden="true">
-      <span>Scroll</span>
-      <span class="hero-video__scroll-line"></span>
-    </div>
-
-    <!-- Cursor de flecha con física (solo sobre el video, puntero fino) -->
-    <div class="hero-cursor" id="hero-cursor" aria-hidden="true">
-      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <path d="M42 24 L14 11 L22 24 L14 37 Z" fill="var(--color-accent)"
-              stroke="var(--color-accent)" stroke-width="2" stroke-linejoin="round"/>
-      </svg>
     </div>
   </section>
 

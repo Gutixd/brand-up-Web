@@ -1232,6 +1232,22 @@ function initShowreelLightbox() {
   });
 }
 
+// ── WhatsApp flotante del inicio: aparece al bajar del video ─────────
+// (en las demás páginas está siempre visible; ver CSS .wa-float)
+let waObserver: IntersectionObserver | null = null;
+function initWaFloat() {
+  waObserver?.disconnect();
+  waObserver = null;
+  const btn = document.querySelector<HTMLElement>('.wa-float');
+  const hero = document.querySelector<HTMLElement>('.hero-video-section');
+  if (!btn || !hero) return;
+  waObserver = new IntersectionObserver(([e]) => {
+    btn.classList.toggle('is-shown', e.intersectionRatio < 0.6);
+  }, { threshold: [0, 0.6, 1] });
+  waObserver.observe(hero);
+}
+document.addEventListener('astro:page-load', initWaFloat);
+
 document.addEventListener('astro:page-load', () => {
   ScrollTrigger.getAll().forEach((st) => st.kill());
   setup();

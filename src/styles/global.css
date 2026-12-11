@@ -2121,42 +2121,28 @@ html.intro-lock body { overflow: hidden; }
 .cta-pill--ghost:hover { border-color: #fff; background: rgba(0, 0, 0, 0.45); transform: translateY(-2px); }
 .cta-pill:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-/* El video lleva su propio texto arriba: la propuesta va abajo a la
-   izquierda, sobre un degradado que la hace legible. */
-.hero-video__scrim {
-  background:
-    linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.78) 100%),
-    linear-gradient(to right, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 60%);
+/* Franja de propuesta justo debajo del video del inicio */
+.hero-cta { background: #0d0d0d; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.hero-cta__inner {
+  max-width: 1400px; margin-inline: auto; padding: clamp(44px, 6vw, 72px) 24px;
+  display: grid; gap: 22px 48px; align-items: end;
 }
-.hero-cta {
-  position: absolute; z-index: 3; left: 40px; bottom: 40px; right: 40px;
-  max-width: 780px; color: #fff;
-}
+@media (min-width: 768px) { .hero-cta__inner { padding-inline: 48px; grid-template-columns: 1.4fr 1fr; } }
 .hero-cta__kicker {
   font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8); margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.7); margin-bottom: 12px;
 }
 .hero-cta__title {
   font-family: var(--font-poster, 'Anton', sans-serif); font-weight: 400; text-transform: uppercase;
-  font-size: clamp(2rem, 3.5vw, 3.3rem); line-height: 1.04; letter-spacing: 0.01em;
-  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+  font-size: clamp(2.1rem, 4.6vw, 4rem); line-height: 1.04; letter-spacing: 0.01em;
 }
 .hero-cta__title span { color: var(--color-accent); }
-.hero-cta__sub { margin-top: 12px; font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.5; color: rgba(255, 255, 255, 0.85); max-width: 62ch; }
-.hero-cta__actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
-.hero-video__scroll { left: auto; right: 32px; transform: none; }
-/* En celular el video vertical trae su propio texto al centro: la propuesta
-   va DEBAJO del video, sobre fondo oscuro, para que nada se encime. */
-@media (max-width: 767px) {
-  .hero-video-section { height: auto; display: flex; flex-direction: column; }
-  .hero-video__bg { position: relative; inset: auto; height: 46svh; flex-shrink: 0; }
-  .hero-video__scrim { bottom: auto; height: 46svh; }
-  .hero-cta { position: relative; left: auto; right: auto; bottom: auto; padding: 22px 20px 92px; max-width: none; }
-  .hero-cta__title { font-size: clamp(1.9rem, 9vw, 2.5rem); }
-  .hero-cta__actions .cta-pill--primary { flex: 1 1 100%; }
-  .hero-cta__actions .cta-pill--ghost { flex: 1 1 100%; min-height: 46px; }
-  .hero-video__scroll { display: none; }
-}
+.hero-cta__sub { margin-top: 14px; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.5; color: rgba(255, 255, 255, 0.75); max-width: 52ch; }
+.hero-cta__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (min-width: 768px) { .hero-cta__actions { justify-content: flex-end; } }
+@media (max-width: 767px) { .hero-cta__actions .cta-pill { flex: 1 1 100%; } }
+.hero-cta__inner > :not(.hero-cta__actions) { grid-column: 1; }
+@media (min-width: 768px) { .hero-cta__actions { grid-column: 2; grid-row: 1 / span 4; align-self: end; } }
 
 .page-hero__actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 767px) { .page-hero__actions .cta-pill { flex: 1 1 100%; } }
@@ -2179,6 +2165,7 @@ html.intro-lock body { overflow: hidden; }
 .wa-float:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32); }
 .wa-float:focus-visible { outline: 3px solid #0d0d0d; outline-offset: 3px; }
 html.intro-lock .wa-float { opacity: 0; pointer-events: none; }
+body:has(.hero-video-section) .wa-float:not(.is-shown) { opacity: 0; transform: translateY(20px) scale(0.9); pointer-events: none; }
 @media (max-width: 767px) {
   .wa-float { right: 16px; bottom: 16px; width: 58px; padding: 0; justify-content: center; }
   .wa-float__label { display: none; }
