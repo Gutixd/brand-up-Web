@@ -70,6 +70,20 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         },
       },
       {
+        q: { es: '¿Tienen algo más simple para un restaurante o una barbería?', en: 'Do you have something simpler for a restaurant or a barbershop?' },
+        a: {
+          es: 'Sí. Para negocios locales hacemos una página simple —carta o servicios con precios, botón de WhatsApp, horario y ubicación— desde $80.000 CLP. El dominio .cl y el hosting anual se cotizan aparte. El detalle está en brandup.cl/restaurantes y brandup.cl/barberias.',
+          en: 'Yes. For local businesses we build a simple page — menu or services with prices, a WhatsApp button, opening hours and location — from CLP $80,000. The .cl domain and yearly hosting are quoted separately. Details at brandup.cl/restaurantes and brandup.cl/barberias (in Spanish).',
+        },
+      },
+      {
+        q: { es: '¿BrandUp emite boleta o factura?', en: 'Does BrandUp issue official receipts or invoices?' },
+        a: {
+          es: 'Sí. BrandUp es una empresa formalizada en Chile: emitimos boleta o factura, como prefieras.',
+          en: 'Yes. BrandUp is a registered business in Chile: we issue an official receipt (boleta) or a tax invoice (factura), whichever you prefer.',
+        },
+      },
+      {
         q: { es: '¿Cuánto cobra una agencia de marketing digital al mes?', en: 'How much does a digital marketing agency charge per month?' },
         a: {
           es: 'Los planes mensuales de gestión de redes sociales y publicidad digital suelen partir desde $250.000 CLP mensuales, sin incluir el presupuesto de pauta (lo que se invierte directamente en Meta o Google Ads). El valor final depende de cuántas plataformas gestionas y con qué frecuencia de contenido.',

@@ -1234,6 +1234,10 @@ html.intro-lock body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .js .intro { display: none; }
 }
+/* Sin intro en celular: el visitante ve el sitio de inmediato. */
+@media (max-width: 767px) {
+  .js .intro { display: none; }
+}
 
 /* ── Hero eyebrow with pulsing availability dot ──────────────────── */
 .hero-eyebrow {
@@ -1523,7 +1527,7 @@ html.intro-lock body { overflow: hidden; }
 }
 .ticker__band--dark .ticker__item {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(248, 248, 248, 0.45);
+  -webkit-text-stroke: 1px rgba(248, 248, 248, 0.72);
 }
 @keyframes marqueeRev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .marquee-track--reverse { animation-name: marqueeRev; }
@@ -1544,7 +1548,7 @@ html.intro-lock body { overflow: hidden; }
 }
 .manifesto__sticker {
   display: inline-block;
-  background: var(--color-accent);
+  background: #c2410c;
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -1729,7 +1733,7 @@ html.intro-lock body { overflow: hidden; }
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(248, 248, 248, 0.35);
+  color: rgba(248, 248, 248, 0.6);
   max-width: 24ch;
   text-align: right;
   padding-bottom: 10px;
@@ -1754,7 +1758,7 @@ html.intro-lock body { overflow: hidden; }
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: rgba(248, 248, 248, 0.35);
+  color: rgba(248, 248, 248, 0.6);
   font-variant-numeric: tabular-nums;
 }
 .svc-u__title {
@@ -1779,7 +1783,7 @@ html.intro-lock body { overflow: hidden; }
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(248, 248, 248, 0.38);
+  color: rgba(248, 248, 248, 0.6);
 }
 .svc-u__arrow {
   width: 46px;
@@ -1966,7 +1970,7 @@ html.intro-lock body { overflow: hidden; }
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(20, 13, 9, 0.7);
+  color: #1f0a02;
 }
 .stats-band__grid {
   max-width: 1400px;
@@ -1992,7 +1996,7 @@ html.intro-lock body { overflow: hidden; }
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(20, 13, 9, 0.72);
+  color: #1f0a02;
 }
 /* Números largos (1.000.000+): más chicos y a doble columna en móvil */
 .stat-u--big { grid-column: span 2; }
@@ -2115,8 +2119,10 @@ html.intro-lock body { overflow: hidden; }
   transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 .cta-pill svg { width: 20px; height: 20px; flex-shrink: 0; }
-.cta-pill--primary { background: var(--color-accent); color: #fff; box-shadow: 0 12px 30px rgba(240, 94, 35, 0.35); }
-.cta-pill--primary:hover { background: #d94e16; transform: translateY(-2px); }
+/* Naranja más oscuro solo en el botón: blanco sobre #f05e23 no llega al
+   contraste mínimo (3.3:1); sobre #c2410c da 5.2:1 y se lee mejor. */
+.cta-pill--primary { background: #c2410c; color: #fff; box-shadow: 0 12px 30px rgba(194, 65, 12, 0.35); }
+.cta-pill--primary:hover { background: #a8380a; transform: translateY(-2px); }
 .cta-pill--ghost { border: 1.5px solid rgba(255, 255, 255, 0.55); color: #fff; background: rgba(0, 0, 0, 0.25); }
 .cta-pill--ghost:hover { border-color: #fff; background: rgba(0, 0, 0, 0.45); transform: translateY(-2px); }
 .cta-pill:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
@@ -2143,6 +2149,24 @@ html.intro-lock body { overflow: hidden; }
 @media (max-width: 767px) { .hero-cta__actions .cta-pill { flex: 1 1 100%; } }
 .hero-cta__inner > :not(.hero-cta__actions) { grid-column: 1; }
 @media (min-width: 768px) { .hero-cta__actions { grid-column: 2; grid-row: 1 / span 4; align-self: end; } }
+.hero-cta__trust { flex-basis: 100%; margin: 6px 0 0; font-size: 14px; color: rgba(255, 255, 255, 0.82); }
+.hero-cta__trust span { color: #4ade80; font-weight: 800; }
+.hero-cta__niches {
+  flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  margin-top: 6px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 14px; color: rgba(255, 255, 255, 0.78);
+}
+.hero-cta__niches span { flex-basis: 100%; }
+.hero-cta__niches a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid rgba(240, 94, 35, 0.7); color: #fff; font-weight: 600; text-decoration: none;
+  transition: background 0.2s;
+}
+.hero-cta__niches a:hover { background: rgba(240, 94, 35, 0.18); }
+@media (min-width: 768px) {
+  .hero-cta__trust, .hero-cta__niches span { text-align: right; }
+  .hero-cta__niches { justify-content: flex-end; }
+}
 
 .page-hero__actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 767px) { .page-hero__actions .cta-pill { flex: 1 1 100%; } }

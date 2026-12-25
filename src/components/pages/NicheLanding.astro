@@ -1,0 +1,335 @@
+---
+// Página de venta para un rubro (restaurantes / barberías). Solo español.
+// Contenido en data/niches.ts; los ejemplos salen de data/projects.ts.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getProject } from '../../data/projects';
+import { SITE, SCHEMA_ID, wa } from '../../data/site';
+import { STEPS, TRUST, priceLabel, type Niche } from '../../data/niches';
+
+interface Props { niche: Niche; }
+const { niche: n } = Astro.props;
+
+const canonical = new URL(`/${n.slug}/`, Astro.site).href;
+const examples = n.examples.map((s) => getProject(s)).filter((p) => p && !p.draft && p.link);
+const waHref = wa(n.waMsg);
+const price = priceLabel(n.priceFrom);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${canonical}#service`,
+      name: n.metaTitle.replace(/ \| BrandUp$/, ''),
+      serviceType: 'Diseño de páginas web',
+      description: n.metaDesc,
+      provider: { '@id': SCHEMA_ID.organization },
+      areaServed: [
+        { '@type': 'City', name: 'Maipú' },
+        { '@type': 'City', name: 'Santiago' },
+        { '@type': 'Country', name: 'Chile' },
+      ],
+      audience: { '@type': 'BusinessAudience', name: n.label },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'CLP',
+        price: String(n.priceFrom),
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          minPrice: n.priceFrom,
+          priceCurrency: 'CLP',
+        },
+        url: canonical,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: n.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.domain}/` },
+        { '@type': 'ListItem', position: 2, name: n.label, item: canonical },
+      ],
+    },
+  ],
+};
+
+const waIcon = 'M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.43-9.88 9.9-9.88a9.82 9.82 0 0 1 6.98 2.9 9.82 9.82 0 0 1 2.9 7 9.9 9.9 0 0 1-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.4';
+---
+
+<Base locale="es" title={n.metaTitle} description={n.metaDesc} waMsg={n.waMsg}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="nl">
+    <!-- ════ HERO ═══════════════════════════════════════════════════ -->
+    <section class="nl-hero">
+      <div class="nl-hero__inner">
+        <nav class="nl-crumbs" aria-label="Migas de pan">
+          <a href="/">Inicio</a> <span aria-hidden="true">/</span> <span>{n.label}</span>
+        </nav>
+        <p class="nl-kicker">{n.kicker}</p>
+        <h1 class="nl-hero__title">{n.title}</h1>
+        <p class="nl-hero__sub page-hero__intro">{n.sub}</p>
+
+        <div class="nl-hero__row">
+          <div class="nl-price" aria-label={`Desde ${price}`}>
+            <span class="nl-price__from">Desde</span>
+            <span class="nl-price__val">{price}</span>
+            <span class="nl-price__note">boleta o factura</span>
+          </div>
+          <div class="nl-hero__ctas">
+            <a href={waHref} target="_blank" rel="noopener" class="nl-btn nl-btn--wa" data-wa={`landing-${n.slug}-hero`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={waIcon} /></svg>
+              Quiero mi página
+            </a>
+            <a href="#ejemplos" class="nl-btn nl-btn--ghost">Ver ejemplos reales ↓</a>
+          </div>
+        </div>
+
+        <ul class="nl-trust">
+          {TRUST.map((t) => <li><span aria-hidden="true">✓</span> {t}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ════ DOLORES ════════════════════════════════════════════════ -->
+    <section class="nl-sec">
+      <div class="nl-wrap">
+        <p class="nl-eyebrow">¿Te suena?</p>
+        <h2 class="nl-h2">Lo que pasa sin una página propia</h2>
+        <ul class="nl-pains">
+          {n.pains.map((p) => (
+            <li class="nl-pain" data-reveal><span class="nl-pain__x" aria-hidden="true">✕</span>{p}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ════ QUÉ INCLUYE ════════════════════════════════════════════ -->
+    <section class="nl-sec nl-sec--alt">
+      <div class="nl-wrap">
+        <p class="nl-eyebrow">Qué incluye</p>
+        <h2 class="nl-h2">Tu página, lista para vender</h2>
+        <div class="nl-grid">
+          {n.includes.map((it, i) => (
+            <div class="nl-card" data-reveal data-delay={`${(i % 3) * 0.06}`}>
+              <span class="nl-card__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{it.k}</h3>
+              <p>{it.d}</p>
+            </div>
+          ))}
+          <div class="nl-card nl-card--extra" data-reveal>
+            <span class="nl-card__tag">Opcional</span>
+            <h3>{n.extra.k}</h3>
+            <p>{n.extra.d}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ EJEMPLOS REALES ════════════════════════════════════════ -->
+    <section class="nl-sec" id="ejemplos">
+      <div class="nl-wrap">
+        <p class="nl-eyebrow">Trabajos reales, en línea</p>
+        <h2 class="nl-h2">Negocios de verdad, páginas que puedes abrir ahora</h2>
+        <div class="nl-examples" style={`--cols:${examples.length}`}>
+          {examples.map((p) => p && (
+            <article class="nl-ex" data-reveal>
+              <a href={`/trabajos/${p.slug}`} class="nl-ex__img" tabindex="-1" aria-hidden="true">
+                {p.cover && <Image src={p.cover} alt="" widths={[480, 800]} sizes="(max-width: 767px) 92vw, 30vw" />}
+              </a>
+              <div class="nl-ex__body">
+                <p class="nl-ex__sector">{p.sector.es}</p>
+                <h3>{p.client}</h3>
+                <p>{p.summary.es}</p>
+                <div class="nl-ex__links">
+                  <a href={p.link} target="_blank" rel="noopener">Ver sitio en vivo ↗</a>
+                  <a href={`/trabajos/${p.slug}`}>Ver el caso →</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ CÓMO TRABAJAMOS ════════════════════════════════════════ -->
+    <section class="nl-steps">
+      <div class="nl-wrap">
+        <p class="nl-eyebrow nl-eyebrow--light">Cómo trabajamos</p>
+        <h2 class="nl-h2 nl-h2--light">Simple y por WhatsApp</h2>
+        <ol class="nl-steps__list">
+          {STEPS.map((s, i) => (
+            <li class="nl-step" data-reveal data-delay={`${i * 0.08}`}>
+              <span class="nl-step__n">{i + 1}</span>
+              <h3>{s.k}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ════ PREGUNTAS ══════════════════════════════════════════════ -->
+    <section class="nl-sec">
+      <div class="nl-wrap nl-wrap--narrow">
+        <p class="nl-eyebrow">Preguntas frecuentes</p>
+        <h2 class="nl-h2">Lo que siempre nos preguntan</h2>
+        <div class="nl-faq">
+          {n.faq.map((f, i) => (
+            <details class="nl-faq__item" open={i === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ CIERRE ═════════════════════════════════════════════════ -->
+    <section class="nl-final">
+      <div class="nl-wrap nl-final__inner">
+        <div>
+          <h2 class="nl-final__title">¿Partimos con tu página?</h2>
+          <p class="nl-final__sub">Desde {price} · Emitimos boleta o factura · Respondemos dentro del día hábil</p>
+        </div>
+        <a href={waHref} target="_blank" rel="noopener" class="nl-btn nl-btn--dark" data-wa={`landing-${n.slug}-final`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={waIcon} /></svg>
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+.nl { --nl-orange: #b23c0b; --nl-orange-hi: #f05e23; --nl-dark: #0d0d0d; background: var(--color-ink); color: var(--color-paper); }
+.nl-wrap { max-width: 1180px; margin: 0 auto; }
+.nl-wrap--narrow { max-width: 820px; }
+
+/* HERO */
+.nl-hero { background: var(--nl-dark); color: #fff; padding: 128px 20px 64px; position: relative; overflow: hidden; }
+.nl-hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 70% at 90% 10%, rgba(240,94,35,0.22), transparent 70%);
+}
+@media (min-width: 768px) { .nl-hero { padding: 168px 48px 88px; } }
+.nl-hero__inner { position: relative; max-width: 1180px; margin: 0 auto; }
+.nl-crumbs { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 22px; }
+.nl-crumbs a { color: rgba(255,255,255,0.85); text-decoration: underline; text-underline-offset: 3px; }
+.nl-crumbs a:hover { color: #fff; }
+.nl-kicker { margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--nl-orange-hi); }
+.nl-hero__title {
+  font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em;
+  font-size: clamp(2.6rem, 8vw, 6.4rem); line-height: 0.95; margin: 0 0 20px; max-width: 14ch;
+}
+.nl-hero__sub { font-size: clamp(1.05rem, 1.8vw, 1.3rem); line-height: 1.55; color: rgba(255,255,255,0.8); max-width: 50ch; margin: 0 0 36px; }
+.nl-hero__row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; }
+.nl-price {
+  display: grid; place-items: center; text-align: center;
+  width: 150px; height: 150px; border-radius: 50%;
+  background: var(--nl-orange-hi); color: #140d09; transform: rotate(-8deg);
+  box-shadow: 0 18px 40px rgba(240,94,35,0.35);
+  padding: 18px; align-content: center; gap: 2px;
+}
+.nl-price__from { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
+.nl-price__val { font-family: var(--font-poster); font-size: 34px; line-height: 1; }
+.nl-price__note { font-size: 11px; font-weight: 700; }
+.nl-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.nl-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px; border-radius: 999px;
+  font-weight: 700; font-size: 16px; text-decoration: none; transition: transform 0.2s, background 0.2s;
+}
+.nl-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+.nl-btn--wa { background: var(--nl-orange); color: #fff; box-shadow: 0 12px 30px rgba(178,60,11,0.35); }
+.nl-btn--wa:hover { background: #963209; transform: translateY(-2px); }
+.nl-btn--ghost { border: 1.5px solid rgba(255,255,255,0.5); color: #fff; }
+.nl-btn--ghost:hover { border-color: #fff; }
+.nl-btn--dark { background: #140d09; color: #fff; }
+.nl-btn--dark:hover { background: #000; transform: translateY(-2px); }
+.nl-trust { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.nl-trust li {
+  padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.04); font-size: 14px; color: rgba(255,255,255,0.88);
+}
+.nl-trust span { color: #4ade80; font-weight: 800; }
+
+/* SECCIONES */
+.nl-sec { padding: 72px 20px; }
+.nl-sec--alt { background: var(--color-ink-2); }
+@media (min-width: 768px) { .nl-sec { padding: 104px 48px; } }
+.nl-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--nl-orange); }
+.nl-eyebrow--light { color: var(--nl-orange-hi); }
+.nl-h2 {
+  font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em;
+  font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1; margin: 0 0 36px; max-width: 22ch;
+}
+.nl-h2--light { color: #fff; }
+
+.nl-pains { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .nl-pains { grid-template-columns: 1fr 1fr; } }
+.nl-pain {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 20px 22px; border-radius: 16px; background: #fff; border: 1px solid var(--color-line);
+  font-size: 17px; line-height: 1.5;
+}
+.nl-pain__x { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #fde3d6; color: var(--nl-orange); font-size: 13px; font-weight: 800; }
+
+.nl-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .nl-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .nl-grid { grid-template-columns: repeat(3, 1fr); } }
+.nl-card { padding: 26px; border-radius: 18px; background: #fff; border: 1px solid var(--color-line); }
+.nl-card__n { display: inline-block; margin-bottom: 12px; font-size: 13px; font-weight: 800; color: var(--nl-orange); }
+.nl-card h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.2; }
+.nl-card p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #4a4a47; }
+.nl-card--extra { background: transparent; border: 2px dashed rgba(194,65,12,0.45); }
+@media (min-width: 1024px) { .nl-card--extra { grid-column: span 3; } }
+.nl-card__tag { display: inline-block; margin-bottom: 12px; padding: 5px 12px; border-radius: 999px; background: var(--nl-orange); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.nl-examples { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .nl-examples { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); } }
+.nl-ex { border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid var(--color-line); display: flex; flex-direction: column; }
+.nl-ex__img { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #111; }
+.nl-ex__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+.nl-ex:hover .nl-ex__img img { transform: scale(1.04); }
+.nl-ex__body { padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.nl-ex__sector { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5f5f5b; }
+.nl-ex h3 { margin: 0; font-size: 22px; }
+.nl-ex__body > p:not(.nl-ex__sector) { margin: 0; font-size: 15px; line-height: 1.6; color: #4a4a47; }
+.nl-ex__links { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.nl-ex__links a { font-weight: 700; font-size: 15px; color: var(--nl-orange); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+.nl-ex__links a:hover { text-decoration: underline; }
+
+.nl-steps { background: var(--nl-dark); color: #fff; padding: 72px 20px; }
+@media (min-width: 768px) { .nl-steps { padding: 104px 48px; } }
+.nl-steps__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .nl-steps__list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .nl-steps__list { grid-template-columns: repeat(4, 1fr); } }
+.nl-step { padding: 24px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03); }
+.nl-step__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--nl-orange-hi); color: #140d09; font-weight: 800; margin-bottom: 16px; }
+.nl-step h3 { margin: 0 0 8px; font-size: 19px; }
+.nl-step p { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.75); }
+
+.nl-faq { display: grid; gap: 10px; }
+.nl-faq__item { border-radius: 14px; background: #fff; border: 1px solid var(--color-line); padding: 0 20px; }
+.nl-faq__item summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; gap: 16px; }
+.nl-faq__item summary::-webkit-details-marker { display: none; }
+.nl-faq__item summary::after { content: '+'; color: var(--nl-orange); font-size: 22px; line-height: 1; }
+.nl-faq__item[open] summary::after { content: '–'; }
+.nl-faq__item p { margin: 0 0 18px; font-size: 16px; line-height: 1.65; color: #4a4a47; }
+
+.nl-final { background: var(--nl-orange-hi); color: #140d09; padding: 56px 20px; }
+@media (min-width: 768px) { .nl-final { padding: 72px 48px; } }
+.nl-final__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.nl-final__title { font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; margin: 0 0 10px; }
+.nl-final__sub { margin: 0; font-weight: 700; font-size: 16px; }
+</style>

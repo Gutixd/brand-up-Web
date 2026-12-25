@@ -134,10 +134,13 @@ const stats = siteStats(locale);
         function pickHeroVideo() {
           var v = document.querySelector('.hero-video__bg');
           if (!v) return;
-          var src = mq.matches
-            ? '/videos/showreel-vertical.mp4'
-            : '/videos/showreel.mp4';
+          // Versiones comprimidas (dic 2026): la vertical pasó de 1,7 MB a
+          // 0,6 MB y la horizontal de 2,5 MB a 1,1 MB, sin diferencia visible.
+          // El póster (primer cuadro) se ve mientras el video carga.
+          var base = mq.matches ? '/videos/hero-m' : '/videos/hero-d';
+          var src = base + '.mp4';
           if (v.getAttribute('src') === src) return;
+          v.poster = base + '.webp';
           v.src = src;
           v.load();
         }
@@ -196,6 +199,18 @@ const stats = siteStats(locale);
           {es ? 'Cotizar por WhatsApp' : 'Get a quote on WhatsApp'}
         </a>
         <a href={lp('/trabajos')} class="cta-pill cta-pill--ghost">{es ? 'Ver trabajos' : 'See our work'} →</a>
+        <p class="hero-cta__trust">
+          <span aria-hidden="true">✓</span> {es ? 'Empresa formalizada: emitimos boleta y factura' : 'Registered business: we issue official receipts and invoices'}
+        </p>
+        {/* Accesos a las páginas por rubro (solo español): es el enlace que
+            se usa al prospectar restaurantes y barberías de Maipú. */}
+        {es && (
+          <div class="hero-cta__niches">
+            <span>¿Restaurante o barbería? Página desde $80.000:</span>
+            <a href="/restaurantes">Restaurantes →</a>
+            <a href="/barberias">Barberías →</a>
+          </div>
+        )}
       </div>
     </div>
   </section>

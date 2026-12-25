@@ -1,0 +1,9 @@
+---
+// Ruta propia para que esta landing compile solo su CSS (ver bespokeWork.ts).
+import WorkKomeSushi from '../../../components/pages/WorkKomeSushi.astro';
+import { getProject } from '../../../data/projects';
+
+const project = getProject('kome-sushi')!;
+---
+
+<WorkKomeSushi locale="en" project={project} />

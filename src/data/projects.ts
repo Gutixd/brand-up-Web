@@ -44,6 +44,10 @@ import coverHolozone from '../assets/projects/holozone.webp';
 import heroHolozone from '../assets/projects/holozone-hero.webp';
 import heroEsem from '../assets/projects/esem-hero.webp';
 import coverEsem from '../assets/projects/esem.webp';
+import logoKome from '../assets/logos/kome-sushi.webp';
+import coverKome from '../assets/projects/kome-sushi.webp';
+import logoDh from '../assets/logos/dh-studio.webp';
+import coverDh from '../assets/projects/dh-studio.webp';
 
 export interface Project {
   slug: string;
@@ -95,6 +99,88 @@ export interface Project {
 }
 
 const ALL_PROJECTS: Project[] = [
+  {
+    slug: 'kome-sushi',
+    client: 'Kome Sushi',
+    industry: 'gastronomia',
+    sector: { es: 'Gastronomía · Sushi delivery', en: 'Food · Sushi delivery' },
+    year: '2026',
+    services: {
+      es: ['Diseño Web', 'Carta Digital', 'Carrito a WhatsApp', 'Dominio y hosting'],
+      en: ['Web Design', 'Digital Menu', 'WhatsApp Cart', 'Domain & hosting'],
+    },
+    serviceSlugs: ['diseno-web'],
+    logo: logoKome,
+    logoBg: '#0d0d0b',
+    cover: coverKome,
+    gradient: '#f23832',
+    theme: { accent: '#f23832', dark: '#0d0d0b' },
+    flavor: 'bold',
+    summary: {
+      es: 'Sitio con carta y carrito para una sushería de delivery en Maipú: el cliente arma su pedido completo y lo envía en un solo mensaje de WhatsApp.',
+      en: 'A menu-and-cart website for a sushi delivery spot in Maipú: customers build their whole order and send it in a single WhatsApp message.',
+    },
+    challenge: {
+      es: 'Kome Sushi trabaja solo con delivery y retiro, sin mesas, así que todo el negocio pasa por WhatsApp. Sin un sitio propio, cada pedido partía desde cero: qué hay en la carta, cuánto cuesta, qué trae cada promo.',
+      en: 'Kome Sushi works only with delivery and pick-up, no tables, so the whole business runs through WhatsApp. Without its own site, every order started from scratch: what is on the menu, how much it costs, what each deal includes.',
+    },
+    approach: {
+      es: 'Armamos la carta completa con fotos y precios, ordenada por categorías, y le sumamos un carrito: el cliente elige productos y cantidades, marca delivery o retiro y deja notas para la cocina. Al final, todo sale ordenado en un solo mensaje, con el subtotal calculado desde los precios de la carta. La identidad del local —negro, rojo, amarillo y su mascota— manda en todo el diseño.',
+      en: 'We built the full menu with photos and prices, organised by category, and added a cart: customers pick products and quantities, choose delivery or pick-up and leave notes for the kitchen. At the end, everything goes out neatly in a single message, with the subtotal calculated from the menu prices. The brand’s identity —black, red, yellow and its mascot— drives the whole design.',
+    },
+    outcome: {
+      es: 'Kome Sushi tiene su propio dominio, kome-sushi.cl, y un enlace que resuelve carta y pedido de una vez. El pedido llega completo y ordenado por WhatsApp, y el carrito queda guardado en el teléfono si el cliente cierra la página.',
+      en: 'Kome Sushi has its own domain, kome-sushi.cl, and one link that handles menu and ordering at once. Orders arrive complete and tidy on WhatsApp, and the cart stays saved on the phone if the customer closes the page.',
+    },
+    metrics: [
+      { val: '33', lbl: { es: 'Productos en la carta', en: 'Items on the menu' } },
+      { val: '11', lbl: { es: 'Categorías', en: 'Categories' } },
+      { val: '1', lbl: { es: 'Mensaje con todo el pedido', en: 'Message with the whole order' } },
+    ],
+    link: 'https://kome-sushi.cl',
+    featured: true,
+  },
+  {
+    slug: 'dh-studio',
+    client: 'DH Studio',
+    industry: 'salud',
+    sector: { es: 'Barbería · Peluquería y estética', en: 'Barbershop · Hair & grooming' },
+    year: '2026',
+    services: {
+      es: ['Diseño Web', 'Sistema de reservas', 'Panel de administración'],
+      en: ['Web Design', 'Booking system', 'Admin dashboard'],
+    },
+    serviceSlugs: ['diseno-web'],
+    logo: logoDh,
+    logoBg: '#111111',
+    cover: coverDh,
+    gradient: '#1a1a1a',
+    theme: { accent: '#c9974a', dark: '#0b0b0b' },
+    flavor: 'industrial',
+    summary: {
+      es: 'Sitio para la barbería de Vincent Herrera en Maipú, con sistema de reservas propio y un panel privado para manejar la agenda, los clientes y los servicios.',
+      en: "A website for Vincent Herrera's barbershop in Maipú, with its own booking system and a private dashboard to manage the schedule, clients and services.",
+    },
+    challenge: {
+      es: 'DH Studio agendaba con una plataforma externa y quería dejar de depender de ella: tener su propia web, a la altura del trabajo de Vincent, y una agenda que fuera suya.',
+      en: 'DH Studio booked through an external platform and wanted to stop depending on it: its own website, up to the standard of Vincent’s work, and a schedule of its own.',
+    },
+    approach: {
+      es: 'Diseñamos una web oscura y tipográfica —negro, hueso y acero, con el ámbar del letrero del local— y construimos un sistema de reservas a medida: el cliente elige servicio, barbero, día y hora, y deja sus datos. La base de datos impide que dos personas tomen la misma hora con el mismo barbero.',
+      en: "We designed a dark, typographic site —black, bone and steel, with the amber of the shop's sign— and built a custom booking system: customers choose service, barber, day and time, and leave their details. The database prevents two people from taking the same slot with the same barber.",
+    },
+    outcome: {
+      es: 'La barbería administra todo desde un panel privado: reservas en lista y calendario por barbero, clientes con su historial, servicios con precio y duración, horarios, bloqueos y vacaciones.',
+      en: 'The shop runs everything from a private dashboard: bookings as a list and a calendar per barber, clients with their history, services with price and duration, hours, blocks and holidays.',
+    },
+    metrics: [
+      { val: '4', lbl: { es: 'Pasos para reservar', en: 'Steps to book' } },
+      { val: '1', lbl: { es: 'Panel para agenda, clientes y servicios', en: 'Dashboard for schedule, clients and services' } },
+      { val: '0', lbl: { es: 'Plataformas externas de reserva', en: 'External booking platforms' } },
+    ],
+    link: 'https://dh-studio-eight.vercel.app',
+    featured: true,
+  },
   {
     slug: 'el-chacha-pollo',
     client: 'El Chacha Pollo',
@@ -920,6 +1006,8 @@ const ALL_PROJECTS: Project[] = [
 // REGLA: cada trabajo nuevo se agrega ARRIBA de esta lista (el más reciente
 // va primero).
 const FEATURED_ORDER = [
+  'kome-sushi',
+  'dh-studio',
   'holozone',
   'esem000',
   'duoc-uc',

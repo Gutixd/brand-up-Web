@@ -20,7 +20,14 @@ const nav = [
   { label: t.nav.faq,      href: '/faq' },
   { label: t.nav.contact,  href: '/contacto' },
   // Blog discreto: solo en el footer y solo en español (SEO local)
-  ...(locale === 'es' ? [{ label: 'Blog', href: '/blog' }] : []),
+  ...(locale === 'es'
+    ? [
+        { label: 'Blog', href: '/blog' },
+        // Páginas de venta por rubro (solo español)
+        { label: 'Web para restaurantes', href: '/restaurantes' },
+        { label: 'Web para barberías', href: '/barberias' },
+      ]
+    : []),
 ];
 ---
 
@@ -47,6 +54,11 @@ const nav = [
         <Logo />
       </a>
       <p class="site-footer__tagline">{t.footer.tagline}</p>
+      <p class="site-footer__legal">
+        {locale === 'es'
+          ? 'Empresa formalizada en Chile · Emitimos boleta y factura.'
+          : 'Registered business in Chile · We issue official receipts and invoices.'}
+      </p>
       <div class="site-footer__socials">
         <a href={SITE.instagram} target="_blank" rel="noopener" class="site-footer__social-link">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -113,6 +125,13 @@ const nav = [
 </footer>
 
 <style>
+/* Fondo claro: el gris (#757571) y el naranja de marca (#f05e23) quedaban
+   bajo el contraste mínimo (4.35 y 3.1). Dentro del footer se usan tonos
+   un poco más oscuros (5.8 y 4.9). */
+.site-footer {
+  --color-gray: #5f5f5b;
+  --color-accent: #c2410c;
+}
 /* ── Footer shell ──────────────────────────────────────────── */
 .site-footer {
   background: var(--color-ink);
@@ -203,6 +222,14 @@ const nav = [
   color: var(--color-gray);
   max-width: 26ch;
   line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+.site-footer__legal {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-paper);
+  max-width: 30ch;
+  line-height: 1.5;
   margin-bottom: 1.25rem;
 }
 .site-footer__socials {
@@ -263,7 +290,7 @@ const nav = [
   flex-direction: column;
   gap: 0.5rem;
   font-size: 0.75rem;
-  color: color-mix(in srgb, var(--color-gray) 70%, transparent);
+  color: #6b6b67;
 }
 @media (min-width: 640px) {
   .site-footer__bottom {

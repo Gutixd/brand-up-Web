@@ -26,6 +26,7 @@ export const BESPOKE_WORK_SLUGS = [
   'auristal',
   'terapia-deportiva',
   'regalon-pet',
+  'kome-sushi',
 ] as const;
 
 export const isBespokeWork = (slug: string) =>

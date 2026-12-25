@@ -859,7 +859,9 @@ function initIntro() {
   // Saltar si ya se vio (el script inline pone `hidden`), o con reduced-motion
   let seen = false;
   try { seen = sessionStorage.getItem('bu_intro_seen') === '1'; } catch { /* storage bloqueado */ }
-  if (seen || intro.hasAttribute('hidden') || reducedMotion()) { skip(); return; }
+  // En celular no hay intro (ver IntroOverlay.astro): el contenido aparece de inmediato.
+  const isPhone = window.matchMedia('(max-width: 767px)').matches;
+  if (seen || isPhone || intro.hasAttribute('hidden') || reducedMotion()) { skip(); return; }
 
   const mark = intro.querySelector<HTMLElement>('.intro__mark');
   const letters = intro.querySelectorAll<HTMLElement>('.rv-letter');

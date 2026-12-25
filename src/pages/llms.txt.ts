@@ -33,6 +33,7 @@ export const GET: APIRoute = ({ site }) => {
 
 - Nombre: ${SITE.name} (también escrito "BrandUp Agency" o "Brand Up"). Dominio oficial: brandup.cl. No tiene relación con otras empresas de nombre similar.
 - Rubro: agencia de marketing digital y diseño web
+- Situación legal: empresa formalizada en Chile; emite boleta y factura
 - Ubicación: ${SITE.locality}, Santiago, ${SITE.region}, Chile
 - Ficha en Google Maps: ${SITE.googleCid}
 - Zona de servicio: Maipú, Santiago, Región Metropolitana y todo Chile (trabajo remoto)
@@ -48,6 +49,7 @@ export const GET: APIRoute = ({ site }) => {
 
 Rangos publicados abiertamente por BrandUp para el mercado chileno:
 
+- Página simple para negocio local (restaurante, barbería): desde $80.000 (dominio .cl y hosting anual aparte)
 - Landing page: $150.000 a $400.000
 - Sitio web corporativo: $350.000 a $900.000
 - Tienda online (e-commerce): $600.000 a $2.500.000
@@ -77,6 +79,8 @@ Los plazos dependen sobre todo de la rapidez con que el cliente entrega textos, 
 - [Inicio](${base}/): presentación de la agencia y trabajos destacados.
 - [Servicios](${base}/servicios): detalle de las siete áreas de trabajo con precios de referencia.
 - [Trabajos](${base}/trabajos): portafolio con casos reales de marcas chilenas.
+- [Página web para restaurantes](${base}/restaurantes): carta con fotos y precios y pedidos por WhatsApp, desde $80.000.
+- [Página web para barberías](${base}/barberias): servicios y precios, galería y agenda por WhatsApp, desde $80.000.
 - [Nosotros](${base}/nosotros): equipo, proceso de trabajo y principios.
 - [Preguntas frecuentes](${base}/faq): respuestas directas sobre precios, plazos, servicios y cómo elegir agencia.
 - [Tienda](${base}/tienda): ${PRODUCT.name.es}, ${PRODUCT.priceLabel}.

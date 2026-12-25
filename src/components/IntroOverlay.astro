@@ -52,6 +52,9 @@ const letters = ['B', 'r', 'a', 'n', 'd', 'U', 'p'];
   (function () {
     var el = document.getElementById('intro');
     if (!el) return;
+    // En celular no hay intro: era lo primero que veía el visitante y
+    // retrasaba ~6 s el contenido real (Lighthouse móvil, dic 2026).
+    if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) { el.setAttribute('hidden', ''); return; }
     try {
       if (sessionStorage.getItem('bu_intro_seen') === '1') { el.setAttribute('hidden', ''); return; }
     } catch (e) { /* storage bloqueado */ }

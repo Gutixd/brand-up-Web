@@ -30,7 +30,7 @@ export function localePath(locale: Locale, path: string): string {
  * rastreaba 21 URLs que no existen y al usuario el botón "EN" lo dejaba en
  * una página rota.
  */
-const SOLO_ES = [/^\/blog(\/|$)/, /^\/404(\/|$)/];
+const SOLO_ES = [/^\/blog(\/|$)/, /^\/404(\/|$)/, /^\/restaurantes(\/|$)/, /^\/barberias(\/|$)/];
 
 /** ¿Esta página tiene versión en el otro idioma? */
 export function hasAlternate(pathname: string): boolean {

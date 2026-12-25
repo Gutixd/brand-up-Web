@@ -36,6 +36,16 @@ import bschool3 from '../assets/projects/gallery/bschool-3.webp';
 import bschool4 from '../assets/projects/gallery/bschool-4.webp';
 import aseocoolHome from '../assets/projects/gallery/aseocool-home.webp';
 import aseocoolProductos from '../assets/projects/gallery/aseocool-productos.webp';
+import kmMobile from '../assets/projects/gallery/kome-mobile.webp';
+import kmCarta from '../assets/projects/gallery/kome-carta.webp';
+import kmPromos from '../assets/projects/gallery/kome-promos.webp';
+import kmRoll from '../assets/projects/gallery/kome-roll.webp';
+import kmBurger from '../assets/projects/gallery/kome-burger.webp';
+import kmGohan from '../assets/projects/gallery/kome-gohan.webp';
+import dhMobile from '../assets/projects/gallery/dh-mobile.webp';
+import dhCorte from '../assets/projects/gallery/dh-corte.webp';
+import dhFade from '../assets/projects/gallery/dh-fade.webp';
+import dhDesktop from '../assets/projects/dh-studio.webp';
 import cgPlato from '../assets/projects/gallery/chunguang-plato.webp';
 import cgChapsui from '../assets/projects/gallery/chunguang-chapsui.webp';
 import cgMongoliana from '../assets/projects/gallery/chunguang-mongoliana.webp';
@@ -133,6 +143,20 @@ export const PROJECT_MEDIA: Record<string, MediaSlot[]> = {
     { kind: 'photo', ratio: 'tall', label: { es: 'Programa NEE-TEA', en: 'NEE-TEA program' }, src: bschool2 },
     { kind: 'photo', ratio: 'tall', label: { es: 'Pieza de marca 1', en: 'Brand asset 1' }, src: bschool3 },
     { kind: 'photo', ratio: 'tall', label: { es: 'Pieza de marca 2', en: 'Brand asset 2' }, src: bschool4 },
+  ],
+  'kome-sushi': [
+    { kind: 'photo', ratio: 'wide', label: { es: 'La carta, por categorías', en: 'The menu, by category' }, src: kmCarta },
+    { kind: 'photo', ratio: 'tall', label: { es: 'Así se ve en el teléfono', en: 'How it looks on a phone' }, src: kmMobile },
+    { kind: 'photo', ratio: 'tall', label: { es: 'Rolls envueltos en palta', en: 'Avocado-wrapped rolls' }, src: kmRoll },
+    { kind: 'photo', ratio: 'wide', label: { es: 'Promos destacadas', en: 'Featured deals' }, src: kmPromos },
+    { kind: 'photo', ratio: 'tall', label: { es: 'Sushi burger', en: 'Sushi burger' }, src: kmBurger },
+    { kind: 'photo', ratio: 'tall', label: { es: 'Gohan de camarón', en: 'Shrimp gohan' }, src: kmGohan },
+  ],
+  'dh-studio': [
+    { kind: 'photo', ratio: 'wide', label: { es: 'Portada del sitio', en: 'Site hero' }, src: dhDesktop },
+    { kind: 'photo', ratio: 'tall', label: { es: 'Versión para teléfono', en: 'Phone version' }, src: dhMobile },
+    { kind: 'photo', ratio: 'tall', label: { es: 'Vincent Herrera trabajando', en: 'Vincent Herrera at work' }, src: dhCorte },
+    { kind: 'photo', ratio: 'tall', label: { es: 'Trabajo de color y fade', en: 'Colour and fade work' }, src: dhFade },
   ],
   'chun-guang': [
     { kind: 'photo', ratio: 'wide', label: { es: 'Plato de la casa', en: 'House dish' }, src: cgPlato },
